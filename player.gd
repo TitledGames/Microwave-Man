@@ -39,10 +39,13 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = true
 		
 	if not is_playing_special:
-		if velocity.length() > 0:
-			$AnimatedSprite2D.play("default")
-		else:
-			$AnimatedSprite2D.stop()
+		update_animation()
+
+func update_animation() -> void:
+	if abs(velocity.x) > 0:
+		sprite.play("default")
+	else:
+		sprite.stop()
 
 func play_collect_animation():
 	is_playing_special = true
@@ -51,11 +54,7 @@ func play_collect_animation():
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if sprite.animation == "coin":
 		is_playing_special = false
-		
-		if velocity.length() > 0:
-			sprite.play("default")
-		else:
-			sprite.stop()
+		update_animation()
 		
 func start(pos):
 	position = pos

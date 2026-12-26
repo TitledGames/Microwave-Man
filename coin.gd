@@ -22,7 +22,7 @@ func _animate() -> void:
 	bob.tween_property(sprite, "position:y", base_y, 0.9).set_trans(Tween.TRANS_SINE)
 
 
-func _on_body_entered(body):
+func _on_body_entered(body: Node2D) -> void:
 	# Check if the body overlapping the coin is actually the player
 	if body.is_in_group("player"):
 
@@ -30,8 +30,7 @@ func _on_body_entered(body):
 			body.play_collect_animation()
 
 		# Track the collected coin in the global game state
-		GameState.coins += 1
-		GameState.coin_collected.emit()
+		GameState.collect_coin()
 
 		var sound_instance = COIN_SOUND_SCENE.instantiate()
 

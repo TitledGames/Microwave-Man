@@ -1,7 +1,5 @@
 extends Node
 
-# Emitted from coin.gd and handled in level.gd (used across scripts).
-@warning_ignore("unused_signal")
 signal coin_collected
 
 const MAX_LIVES = 3
@@ -31,6 +29,15 @@ func start_new_game() -> void:
 	is_level_running = false
 	won = false
 
+func collect_coin() -> void:
+	coins += 1
+	coin_collected.emit()
+
+func change_scene(path: String) -> void:
+	var err = get_tree().change_scene_to_file(path)
+	if err != OK:
+		push_error("Failed to load %s (error code: %s)" % [path, err])
+
 func lose_life() -> int:
 	lives = max(lives - 1, 0)
 	return lives
@@ -38,16 +45,16 @@ func lose_life() -> int:
 func advance_level() -> void:
 	current_level += 1
 	if current_level < LEVELS.size():
-		get_tree().change_scene_to_file(LEVELS[current_level])
+		change_scene(LEVELS[current_level])
 	else:
 		won = true
 		is_level_running = false
-		get_tree().change_scene_to_file("res://endcreen.tscn")
+		change_scene("res://endcreen.tscn")
 
 func game_over() -> void:
 	won = false
 	is_level_running = false
-	get_tree().change_scene_to_file("res://endcreen.tscn")
+	change_scene("res://endcreen.tscn")
 
 func format_time(seconds: float) -> String:
 	var total_seconds: int = int(seconds)

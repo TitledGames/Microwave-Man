@@ -39,10 +39,10 @@ func _on_save_score_pressed() -> void:
 
 func _on_play_again_pressed() -> void:
 	GameState.start_new_game()
-	get_tree().change_scene_to_file(GameState.LEVELS[0])
+	GameState.change_scene(GameState.LEVELS[0])
 
 func _on_back_to_main_menu_pressed() -> void:
-	get_tree().change_scene_to_file("res://main_menu.tscn")
+	GameState.change_scene("res://main_menu.tscn")
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
