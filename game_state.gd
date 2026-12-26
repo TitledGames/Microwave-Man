@@ -43,12 +43,15 @@ func lose_life() -> int:
 	return lives
 
 func advance_level() -> void:
+	# The goal can be touched on the same frame as the last hit.
+	if not is_level_running:
+		return
+	is_level_running = false
 	current_level += 1
 	if current_level < LEVELS.size():
 		change_scene(LEVELS[current_level])
 	else:
 		won = true
-		is_level_running = false
 		change_scene("res://endcreen.tscn")
 
 func game_over() -> void:

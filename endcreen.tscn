@@ -119,10 +119,10 @@ offset_bottom = 470.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("3_nqmyh")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "No scores yet!"
 horizontal_alignment = 1
-autowrap_mode = 3
+text_overrun_behavior = 3
 
 [node name="NameEntryLabel" type="Label" parent="."]
 offset_left = 40.0

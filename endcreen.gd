@@ -4,6 +4,7 @@ func _ready() -> void:
 	var version = ProjectSettings.get_setting("application/config/version", "")
 	if version != "":
 		$BuildLabel.text = version
+	$Quit.visible = not OS.has_feature("web")
 	Music.play("overworld")
 	$Title.text = "You Win!!!" if GameState.won else "Game Over"
 	$CoinCount.text = "Coins collected: %d / %d" % [GameState.coins, GameState.total_coins]
@@ -19,7 +20,7 @@ func _refresh_highscores() -> void:
 	var text = ""
 	for i in range(scores.size()):
 		var s = scores[i]
-		text += "%d. %s  %d coins  %s\n" % [i + 1, s["name"], s["coins"], GameState.format_time(s["time"])]
+		text += "%d. %d coins  %s  %s\n" % [i + 1, s["coins"], GameState.format_time(s["time"]), s["name"]]
 	$HighScoresList.text = text.strip_edges()
 
 

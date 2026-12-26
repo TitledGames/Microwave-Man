@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://lava.gd" id="17_lava"]
 [ext_resource type="Script" path="res://level.gd" id="1_45t7y"]
 [ext_resource type="TileSet" path="res://level_tileset.tres" id="2_lv3ay"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="3_2vyst"]
@@ -218,6 +219,7 @@ offset_top = 368.0
 offset_right = 1072.0
 offset_bottom = 588.0
 color = Color(0.85, 0.27, 0.08, 1)
+script = ExtResource("17_lava")
 
 [node name="LavaTop31" type="ColorRect" parent="." unique_id=1832206507]
 z_index = -2
@@ -292,6 +294,7 @@ offset_top = 368.0
 offset_right = 2256.0
 offset_bottom = 588.0
 color = Color(0.85, 0.27, 0.08, 1)
+script = ExtResource("17_lava")
 
 [node name="LavaTop45" type="ColorRect" parent="." unique_id=793159651]
 z_index = -2
@@ -369,6 +372,7 @@ offset_top = 368.0
 offset_right = 2640.0
 offset_bottom = 588.0
 color = Color(0.85, 0.27, 0.08, 1)
+script = ExtResource("17_lava")
 
 [node name="LavaTop61" type="ColorRect" parent="." unique_id=984195720]
 z_index = -2

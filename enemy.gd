@@ -5,6 +5,7 @@ const GRAVITY = 980.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ledge_check: RayCast2D = $LedgeCheck
+@onready var hitbox: Area2D = $Hitbox
 @onready var hitbox_shape: CollisionShape2D = $Hitbox/CollisionShape2D
 
 var start_position = Vector2.ZERO
@@ -23,6 +24,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if defeated:
 		return
+
+	# Entry alone misses a player who is still touching us when invincibility ends.
+	for body in hitbox.get_overlapping_bodies():
+		if body.is_in_group("player") and not body.invincible:
+			_on_hitbox_body_entered(body)
 
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta

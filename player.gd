@@ -59,6 +59,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func start(pos):
 	position = pos
 	show()
+	set_physics_process(true)
 	# Drop any in-progress coin animation so respawn restores normal movement sprites.
 	is_playing_special = false
 	# Deferred so it is safe to call from inside a physics callback (e.g. an
@@ -67,6 +68,8 @@ func start(pos):
 
 func hide_player():
 	hide()
+	# Without its hitbox the player would fall and drag the camera down.
+	set_physics_process(false)
 	$PlayerHitbox.set_deferred("disabled", true)
 
 func take_hit():

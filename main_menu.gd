@@ -7,6 +7,7 @@ func _ready() -> void:
 	if version != "":
 		$BuildLabel.text = version
 
+	$quit.visible = not OS.has_feature("web")
 	Music.play("overworld")
 	_animate_menu()
 
